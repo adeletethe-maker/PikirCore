@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("pikircore-theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Components – PikirCore</title>
+<meta name="description" content="Compare video cards, processors, RAM, SSDs, laptops and ready-built PCs across shops, with honest summaries and stock information.">
+<link rel="canonical" href="https://YOUR-DOMAIN.example/components.html">
+<link rel="alternate" hreflang="en" href="https://YOUR-DOMAIN.example/components.html">
+<link rel="alternate" hreflang="tk" href="https://YOUR-DOMAIN.example/tk/components.html">
+<link rel="alternate" hreflang="ru" href="https://YOUR-DOMAIN.example/ru/components.html">
+<link rel="alternate" hreflang="x-default" href="https://YOUR-DOMAIN.example/components.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PikirCore">
+<meta property="og:title" content="Components – PikirCore">
+<meta property="og:description" content="Compare video cards, processors, RAM, SSDs, laptops and ready-built PCs across shops, with honest summaries and stock information.">
+<meta property="og:url" content="https://YOUR-DOMAIN.example/components.html">
+<meta property="og:image" content="https://YOUR-DOMAIN.example/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pikircore.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="index.html" aria-label="PikirCore"><svg class="lmark" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="pcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><g stroke="url(#pcg)" stroke-width="2.4" stroke-linecap="round"><path d="M15 3.5v4M25 3.5v4M15 32.5v4M25 32.5v4M3.5 15h4M3.5 25h4M32.5 15h4M32.5 25h4"/></g><rect x="8" y="8" width="24" height="24" rx="6.5" fill="url(#pcg)"/><path d="M16.5 27V13h5.2a4.6 4.6 0 0 1 0 9.2h-5.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.2" cy="26.4" r="1.9" fill="#fff"/></svg><span class="lw" aria-hidden="true">Pikir<b>Core</b></span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="components.html" aria-current="page">Components</a><a href="checker.html">PC Checker</a><a href="news.html">News</a><a href="guides.html">Guides</a><a href="pc-builder.html">Personal PC plan</a><a href="about.html">About</a></nav><div class="langbar" role="group" aria-label="Language"><a href="components.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="tk/components.html" hreflang="tk" lang="tk" title="Türkmen">TK</a><a href="ru/components.html" hreflang="ru" lang="ru" title="Русский">RU</a></div></div></header>
+
+<main class="wrap">
+  <h1>Components</h1>
+  <p class="lead">Compare parts and shop prices side by side. See which shop is cheapest and what you save.</p>
+  <p class="sample" id="sample" hidden>Prices and stock below are examples. Replace them with real shop data before you publish.</p>
+  <p class="sample" id="stale" hidden></p>
+
+  <form id="f">
+    <div class="opts" id="cats"></div>
+    <div class="tools">
+      <label class="sr" for="q">Search components</label>
+      <input id="q" type="search" placeholder="Search, for example RTX or DDR5" autocomplete="off">
+      <label class="chk"><input type="checkbox" id="stock"> Only in stock</label>
+      <label class="sortl">Sort by <select id="sort"><option value="stock">In stock first</option><option value="cheap">Cheapest first</option><option value="save">Biggest saving between shops</option><option value="name">Name (A to Z)</option></select></label>
+      <div class="views" role="group" aria-label="View"><button type="button" data-v="cards">Cards</button><button type="button" data-v="table">Price table</button></div>
+    </div>
+  </form>
+  <p class="err" id="lim" hidden>You can compare up to 8 parts.</p>
+  <p class="count"><span id="n"></span> <span id="u">Prices in manat.</span></p>
+  <div id="list"></div>
+
+  <section id="shopbox" hidden><h2>Shops we compare</h2><ul class="l" id="shoplist"></ul></section>
+
+  <section class="cmp-panel" id="cmp" hidden aria-label="Compare"></section>
+
+  <p class="next">Found a wrong price or a missing shop? <a href="mailto:pikircore@gmail.com?subject=Wrong%20price%20or%20missing%20shop">Tell us</a>.</p>
+  <p class="next">Not sure which parts you need? <a href="pc-builder.html">Get a personal PC plan</a>.</p>
+</main>
+<div class="tray" id="tray" hidden><div class="wrap"><span id="trayn"></span><button type="button" class="btn" id="open">Compare</button><button type="button" class="btn ghost" id="clear">Clear</button></div></div>
+
+<footer><div class="wrap"><div class="foot"><div><div class="logo"><svg class="lmark" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g stroke="url(#pcg)" stroke-width="2.4" stroke-linecap="round"><path d="M15 3.5v4M25 3.5v4M15 32.5v4M25 32.5v4M3.5 15h4M3.5 25h4M32.5 15h4M32.5 25h4"/></g><rect x="8" y="8" width="24" height="24" rx="6.5" fill="url(#pcg)"/><path d="M16.5 27V13h5.2a4.6 4.6 0 0 1 0 9.2h-5.2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27.2" cy="26.4" r="1.9" fill="#fff"/></svg><span class="lw">Pikir<b>Core</b></span></div><p>Clear information about computer hardware, and the best computer prices in Turkmenistan.</p></div><div><h3>Explore</h3><a class="l" href="index.html">Home</a><a class="l" href="components.html">Components</a><a class="l" href="checker.html">PC Checker</a><a class="l" href="news.html">News</a><a class="l" href="guides.html">Guides</a><a class="l" href="pc-builder.html">Personal PC plan</a><a class="l" href="about.html">About</a><a class="l" href="contact.html">Contact</a><a class="l" href="privacy.html">Privacy policy</a></div><div><h3>Contact</h3><p>For enquiries regarding advice, advertising or sponsorship, technical support, or any other matter, please contact us by email at <a href="mailto:pikircore@gmail.com">pikircore@gmail.com</a>. We will do our best to reply promptly.</p></div></div><p class="copy">© 2026 PikirCore. All rights reserved.</p></div></footer>
+
+<script src="shop-data.js"></script>
+<script>
+if (typeof C === "undefined") {
+  document.getElementById("list").innerHTML = '<p class="sample">Shop data could not be loaded. Upload shop-data.js to the same folder as this page.</p>';
+  throw new Error("shop-data.js is missing");
+}
+const FALLBACK = [["gpu", "Graphics cards"], ["cpu", "Processors"], ["ram", "Memory"], ["ssd", "Storage"], ["pc", "Ready-built PCs"], ["laptop", "Laptops"], ["cooler", "Cooling"], ["periph", "Peripherals"]];
+const CATS = [["all", "All"]].concat(typeof CATEGORIES !== "undefined" ? CATEGORIES : FALLBACK);
+const LEVELS = ["Entry", "Medium", "High", "Super"];
+const $ = function (id) { return document.getElementById(id); };
+const esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); };
+const store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const dt = new Date(UPDATED + "T00:00:00");
+const shown = dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const age = Math.floor((Date.now() - dt) / 86400000);
+const byName = function (n) { return C.filter(function (p) { return p.n === n; })[0]; };
+const INFO = typeof SHOPINFO !== "undefined" ? SHOPINFO : [];
+const urlOf = function (i) { const u = (INFO[i] || {}).u || ""; return /^https?:\/\//.test(u) ? u : ""; };
+const sn = function (name, u) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener nofollow">' + esc(name) + "</a>" : esc(name); };
+const rep = function (p) { return "mailto:pikircore@gmail.com?subject=" + encodeURIComponent("Wrong price report: " + p.n) + "&body=" + encodeURIComponent("Part: " + p.n + "\nShop:\nPrice shown on PikirCore:\nCorrect price or problem:\n\nPage: " + location.href); };
+const rowsOf = function (p) { return p.sh.map(function (s, i) { return { shop: SHOPS[i], u: urlOf(i), price: s[1], ok: !!s[0] && s[1] > 0 }; }); };
+const onOf = function (p) { return rowsOf(p).filter(function (r) { return r.ok; }); };
+const lowOf = function (p) { const a = onOf(p); return a.length ? Math.min.apply(null, a.map(function (r) { return r.price; })) : 0; };
+const saveOf = function (p) { const a = onOf(p); return a.length > 1 ? Math.max.apply(null, a.map(function (r) { return r.price; })) - lowOf(p) : 0; };
+
+let sel = [];
+try { sel = JSON.parse(store.get("pikircore-compare") || "[]"); } catch (e) {}
+sel = sel.filter(byName);
+const hash = location.hash.slice(1);
+let cat = CATS.some(function (c) { return c[0] === hash; }) ? hash : "all";
+let view = store.get("pikircore-view") === "table" ? "table" : "cards";
+
+$("cats").innerHTML = CATS.map(function (c) {
+  return '<label><input type="radio" name="cat" value="' + c[0] + '"' + (c[0] === cat ? " checked" : "") + '>' + c[1] + '</label>';
+}).join("");
+$("sample").hidden = !SAMPLE_DATA;
+if (age > 7) { $("stale").textContent = "Shop data was last checked " + age + " days ago, so prices and stock may have changed."; $("stale").hidden = false; }
+
+function itemsNow() {
+  const t = $("q").value.toLowerCase().trim();
+  const a = C.filter(function (p) {
+    return (cat === "all" || p.c === cat) && (!t || (p.n + " " + p.sp + " " + p.s).toLowerCase().includes(t)) && (!$("stock").checked || onOf(p).length);
+  });
+  const key = { stock: function (p) { return onOf(p).length ? 0 : 1; }, cheap: function (p) { return onOf(p).length ? lowOf(p) : 1e9; }, save: function (p) { return -saveOf(p); }, name: function (p) { return p.n.toLowerCase(); } }[$("sort").value];
+  return a.map(function (p, i) { return [p, i]; }).sort(function (x, y) { const u = key(x[0]), v = key(y[0]); return u < v ? -1 : u > v ? 1 : x[1] - y[1]; }).map(function (x) { return x[0]; });
+}
+function shopList(p) {
+  const lo = lowOf(p);
+  return '<ul class="shops">' + rowsOf(p).map(function (r) {
+    if (!r.ok) return '<li class="out"><span>' + sn(r.shop, r.u) + '</span><b>Out of stock</b></li>';
+    if (r.price === lo) return '<li class="best"><span>' + sn(r.shop, r.u) + ' <span class="flag">Lowest</span></span><b>' + r.price + '</b></li>';
+    return '<li><span>' + sn(r.shop, r.u) + '</span><b>' + r.price + ' <small class="diff">+' + (r.price - lo) + '</small></b></li>';
+  }).join("") + '</ul>';
+}
+function card(p) {
+  const sv = saveOf(p);
+  return '<article class="item"><div><h3>' + esc(p.n) + '</h3><p class="spec">' + esc(p.sp) + '</p><p>' + esc(p.s) + '</p>' +
+    '<p class="verdict"><b>Honest verdict:</b> ' + esc(p.v) + '</p><p class="fits"><b>Check before you buy:</b> ' + esc(p.f) + '</p>' +
+    '<span class="lv">' + LEVELS[p.lv] + ' level</span><br>' +
+    '<label class="cmp"><input type="checkbox" data-sel="' + C.indexOf(p) + '"' + (sel.indexOf(p.n) > -1 ? " checked" : "") + '> Compare</label><br><a class="rep" href="' + esc(rep(p)) + '">Report a wrong price</a></div>' +
+    '<div>' + shopList(p) + (sv ? '<p class="save">Save ' + sv + ' manat by choosing the cheapest shop</p>' : '') + '<span class="spec">Checked ' + shown + '</span></div></article>';
+}
+function table(a) {
+  let h = '<div class="scroll"><table class="mx"><thead><tr><th>Part</th>' + SHOPS.map(function (s, i) { return "<th>" + sn(s, urlOf(i)) + "</th>"; }).join("") + "<th>Compare</th></tr></thead><tbody>";
+  a.forEach(function (p) {
+    const lo = lowOf(p);
+    h += '<tr><td class="pn"><b>' + esc(p.n) + "</b><small>" + esc(p.sp) + "</small></td>" + rowsOf(p).map(function (r) {
+      return r.ok ? '<td class="' + (r.price === lo ? "best" : "") + '">' + r.price + "</td>" : '<td class="out">Out of stock</td>';
+    }).join("") + '<td><input type="checkbox" aria-label="Compare" data-sel="' + C.indexOf(p) + '"' + (sel.indexOf(p.n) > -1 ? " checked" : "") + "></td></tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+function render() {
+  const a = itemsNow();
+  $("n").textContent = a.length ? a.length + " parts" : "No parts match. Try another search.";
+  $("u").hidden = !a.length;
+  $("list").innerHTML = !a.length ? "" : view === "table" ? table(a) : a.map(card).join("");
+  document.querySelectorAll(".views button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === view ? "true" : "false"); });
+  tray();
+}
+function tray() {
+  $("tray").hidden = !sel.length;
+  document.body.classList.toggle("has-tray", sel.length > 0);
+  $("trayn").textContent = sel.length + " selected";
+  if (!sel.length) $("cmp").hidden = true; else if (!$("cmp").hidden) cmp();
+}
+function cmp() {
+  const ps = sel.map(byName).filter(Boolean);
+  const catName = function (c) { return (CATS.filter(function (x) { return x[0] === c; })[0] || ["", c])[1]; };
+  const row = function (label, fn) { return '<tr><th scope="row">' + label + "</th>" + ps.map(function (p) { return "<td>" + fn(p) + "</td>"; }).join("") + "</tr>"; };
+  let h = '<div class="cmp-head"><h2>Compare</h2><button type="button" class="btn ghost" id="close">Close</button></div><h3>Side by side</h3>' +
+    '<div class="scroll"><table class="cx"><thead><tr><th></th>' + ps.map(function (p) { return "<th><b>" + esc(p.n) + '</b><br><button type="button" class="btn ghost" data-rm="' + esc(p.n) + '">Remove</button></th>'; }).join("") + "</tr></thead><tbody>" +
+    row("Category", function (p) { return esc(catName(p.c)); }) + row("Level", function (p) { return LEVELS[p.lv] + " level"; }) +
+    row("Specification", function (p) { return esc(p.sp); }) + row("Summary", function (p) { return esc(p.s); }) +
+    row("Honest verdict", function (p) { return esc(p.v); }) + row("Check before you buy", function (p) { return esc(p.f); });
+  SHOPS.forEach(function (s, j) {
+    h += '<tr><th scope="row">' + sn(s, urlOf(j)) + "</th>" + ps.map(function (p) {
+      const r = rowsOf(p)[j], lo = lowOf(p);
+      return r.ok ? '<td class="' + (r.price === lo ? "best" : "") + '">' + r.price + "</td>" : '<td class="out">Out of stock</td>';
+    }).join("") + "</tr>";
+  });
+  h += '<tr><th scope="row">Lowest price</th>' + ps.map(function (p) { const lo = lowOf(p); return lo ? '<td class="best">' + lo + "</td>" : '<td class="out">Out of stock</td>'; }).join("") + "</tr></tbody></table></div>";
+  const tot = SHOPS.map(function (s, j) {
+    const rs = ps.map(function (p) { return rowsOf(p)[j]; });
+    const miss = rs.filter(function (r) { return !r.ok; }).length;
+    return { shop: s, idx: j, miss: miss, total: miss ? 0 : rs.reduce(function (a, r) { return a + r.price; }, 0) };
+  });
+  const full = tot.filter(function (t) { return !t.miss; }).sort(function (a, b) { return a.total - b.total; });
+  h += '<h3>Shop totals</h3><div class="scroll"><table class="mx"><thead><tr><th>Shop</th><th>Total</th><th>Status</th></tr></thead><tbody>' +
+    full.concat(tot.filter(function (t) { return t.miss; })).map(function (t, k) {
+      return "<tr><td>" + sn(t.shop, urlOf(t.idx)) + '</td><td class="' + (t.miss ? "out" : k === 0 ? "best" : "") + '">' + (t.miss ? "—" : t.total) + "</td><td>" +
+        (t.miss ? "Missing " + t.miss + (t.miss === 1 ? " part" : " parts") : k === 0 ? "Lowest total" : "All parts in stock") + "</td></tr>";
+    }).join("") + "</tbody></table></div>";
+  let mix = 0, gaps = 0;
+  const mrows = ps.map(function (p) {
+    const on = onOf(p).sort(function (a, b) { return a.price - b.price; });
+    if (!on.length) { gaps++; return "<tr><td>" + esc(p.n) + '</td><td class="out">Out of stock</td><td></td></tr>'; }
+    mix += on[0].price;
+    return "<tr><td>" + esc(p.n) + "</td><td>" + sn(on[0].shop, on[0].u) + '</td><td class="best">' + on[0].price + "</td></tr>";
+  }).join("");
+  h += '<h3>Best mix of shops</h3><div class="scroll"><table class="mx"><thead><tr><th>Part</th><th>Cheapest shop</th><th>Price</th></tr></thead><tbody>' + mrows +
+    (gaps ? "" : '<tr><td colspan="2"><b>Total at cheapest shops</b></td><td class="best">' + mix + "</td></tr>") + "</tbody></table></div>";
+  if (!gaps && full.length && full[0].total > mix) h += '<p class="save">Buying from several shops saves ' + (full[0].total - mix) + " manat compared with the best single shop.</p>";
+  if (!full.length) h += '<p class="hint">No single shop has all the selected parts in stock.</p>';
+  $("cmp").innerHTML = h;
+  $("cmp").hidden = false;
+}
+document.addEventListener("change", function (e) {
+  const t = e.target;
+  if (t.dataset.sel === undefined) return;
+  const nm = C[+t.dataset.sel].n, at = sel.indexOf(nm);
+  if (t.checked && at < 0) {
+    if (sel.length >= 8) { t.checked = false; $("lim").hidden = false; setTimeout(function () { $("lim").hidden = true; }, 3500); return; }
+    sel.push(nm);
+  } else if (!t.checked && at > -1) {
+    sel.splice(at, 1);
+  }
+  store.set("pikircore-compare", JSON.stringify(sel));
+  tray();
+});
+document.addEventListener("click", function (e) {
+  const t = e.target;
+  if (t.id === "open") { cmp(); $("cmp").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  else if (t.id === "clear") { sel = []; store.set("pikircore-compare", "[]"); render(); }
+  else if (t.id === "close") { $("cmp").hidden = true; }
+  else if (t.dataset.rm !== undefined) { sel = sel.filter(function (n) { return n !== t.dataset.rm; }); store.set("pikircore-compare", JSON.stringify(sel)); render(); }
+  else if (t.dataset.v) { view = t.dataset.v; store.set("pikircore-view", view); render(); }
+});
+$("f").addEventListener("input", function () {
+  const r = $("f").querySelector("input[name=cat]:checked");
+  cat = r ? r.value : "all";
+  render();
+});
+$("f").addEventListener("submit", function (e) { e.preventDefault(); });
+(function () {
+  const li = SHOPS.map(function (s, i) {
+    const f = INFO[i] || {}, bits = [];
+    if (urlOf(i)) bits.push('<a href="' + esc(urlOf(i)) + '" target="_blank" rel="noopener nofollow">Website</a>');
+    if (f.p) bits.push("<span>Phone</span> " + '<a href="tel:' + esc(String(f.p).replace(/[^\d+]/g, "")) + '">' + esc(f.p) + "</a>");
+    if (f.t) bits.push('<a href="https://t.me/' + esc(String(f.t).replace(/^@/, "")) + '" target="_blank" rel="noopener nofollow">Telegram</a>');
+    return bits.length ? "<li><b>" + esc(s) + "</b>: " + bits.join(", ") + "</li>" : "";
+  }).join("");
+  if (li) { $("shoplist").innerHTML = li; $("shopbox").hidden = false; }
+})();
+render();
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
