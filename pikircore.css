@@ -110,14 +110,14 @@ details li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;bor
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
 .full{grid-column:1/-1}
 .help{color:var(--muted);font-size:14px;margin:18px 0 0;max-width:64ch}
-.out{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+div.out{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
 .hint{color:var(--muted);margin:0}
 div.verdict{display:inline-block;font-size:20px;font-weight:800;padding:6px 14px;border-radius:8px;margin:0 0 8px}
 .verdict.good{background:rgba(52,211,153,.15);color:var(--good)}
 .verdict.warn{background:rgba(251,191,36,.15);color:var(--warn)}
 .verdict.bad{background:rgba(248,113,113,.15);color:var(--bad)}
-.out ul{list-style:none;margin:12px 0 0;padding:0}
-.out li{padding:12px 0;border-top:1px solid var(--line)}
+div.out ul{list-style:none;margin:12px 0 0;padding:0}
+div.out li{padding:12px 0;border-top:1px solid var(--line)}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:8px}
 .pill.bad{background:rgba(248,113,113,.15);color:var(--bad)}
 .pill.warn{background:rgba(251,191,36,.15);color:var(--warn)}
@@ -158,7 +158,7 @@ footer a.l{display:block;text-decoration:none;margin-bottom:8px}
 .langbar button[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#fff}
 @media(max-width:720px){.langbar{order:2}}
 /* light theme: the same variables with light values */
-:root[data-theme="light"]{color-scheme:light;--bg:#f4f5fb;--card:#ffffff;--line:#d5d9ec;--ink:#14193a;--muted:#4f587f;--acc:#5b3fd0;--acc2:#2563eb;--good:#0f8a5f;--bad:#c62828;--warn:#9a6200;--hdr:rgba(255,255,255,.92);--alt:rgba(255,255,255,.7);--foot:rgba(255,255,255,.75);--ph:#8a91b5;--soft:rgba(20,25,58,.04);--btn2bg:#14193a;--btn2fg:#ffffff;--glow1:rgba(112,72,232,.12);--glow2:rgba(37,99,235,.1)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f5fb;--card:#ffffff;--line:#d5d9ec;--ink:#14193a;--muted:#4f587f;--acc:#5b3fd0;--acc2:#2563eb;--good:#0b7a52;--bad:#c62828;--warn:#9a6200;--hdr:rgba(255,255,255,.92);--alt:rgba(255,255,255,.7);--foot:rgba(255,255,255,.75);--ph:#6b7399;--soft:rgba(20,25,58,.04);--btn2bg:#14193a;--btn2fg:#ffffff;--glow1:rgba(112,72,232,.12);--glow2:rgba(37,99,235,.1)}
 /* logo */
 .logo svg{display:block;flex:none}
 .logo .lw{font-weight:500;letter-spacing:-.01em}
@@ -198,3 +198,13 @@ body.has-tray{padding-bottom:76px}
 .langbar a:hover{border-color:var(--acc)}
 .langbar a[aria-current=true]{background:var(--grad);border-color:transparent;color:#fff}
 .rep{display:inline-block;margin-top:8px;font-size:14px}
+/* fixes: long sort menu on phones, in Turkmen and Russian */
+.sortl{flex-wrap:wrap;max-width:100%}
+.sortl select{max-width:100%;min-width:0}
+@media(max-width:600px){.sortl{width:100%}.sortl select{flex:1 1 180px;width:100%}.views{margin-left:0}}
+/* fixes: very small phones (320px) with long Turkmen and Russian words */
+h1,h2,h3{overflow-wrap:anywhere}
+.cats h3,.cats p{overflow-wrap:anywhere}
+@media(max-width:860px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.cats{grid-template-columns:1fr}}
+@media(max-width:360px){h1{font-size:27px}}
